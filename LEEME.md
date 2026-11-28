@@ -96,3 +96,7 @@ En el carrito se puede aplicar un descuento por porcentaje o por monto en quetza
 El total, los pagos y el cambio se calculan sobre el precio rebajado; el descuento
 queda guardado y aparece en el historial, los tickets, las facturas, WhatsApp y el CSV
 de ventas.
+
+Desde **Productos > Imprimir etiquetas / Guardar PDF** puedes imprimir todas las
+etiquetas o elegir productos específicos y la cantidad por producto. La cantidad no
+puede superar las existencias actuales; la impresión y el PDF usan la misma selección.
