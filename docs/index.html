@@ -119,7 +119,8 @@ main{padding:14px}
 </div>
 <div class="r2" style="margin-bottom:8px"><input id="q" placeholder="Buscar por nombre o código" oninput="rP()" style="margin:0"><button style="flex:0 0 auto" onclick="openScan(c=>{q.value=c;rP()})">📷 Escanear</button></div>
 <button class="g" style="width:100%;margin-bottom:8px" onclick="printLabels()">🖨 Imprimir etiquetas / Guardar PDF</button>
-<div id="plist"></div>
+<h3>En stock <span class="tag" id="inStockCount">0</span></h3><div id="plist"></div>
+<h3>Agotados <span class="tag" id="outOfStockCount">0</span></h3><div id="outOfStockList"></div>
 </section>
 
 <section id="s-f">
@@ -191,9 +192,13 @@ let p=db.products.find(x=>x.code===code);
 if(p){if(pimgData)p.img=pimgData;p.stock+=qty;if(!isNaN(price))p.price=price;if(!isNaN(cost))p.cost=cost;toast('Ya existía: se sumó al stock (mismo código)')}
 else{db.products.push({code,name,img:pimgData,cat:pc.value,brand:pb.value.trim(),size,color,price:isNaN(price)?0:price,cost:isNaN(cost)?0:cost,stock:qty});toast('Producto registrado')}
 save();[pn,pp,pco,pb,ps,pk].forEach(e=>e.value='');pq.value=1;pimgData='';ppv.style.display='none';rP()}
-function rP(){const f=norm(q.value);const l=db.products.filter(p=>!f||txt(p).includes(f)||p.code.includes(f));
+function rP(){const f=norm(q.value),matches=db.products.filter(p=>!f||txt(p).includes(f)||p.code.includes(f)),available=matches.filter(p=>Number(p.stock)>0),outOfStock=matches.filter(p=>Number(p.stock)<=0);
 const form=$('s-p').querySelector('.card');form.style.display=can('products')?'':'none';
-plist.innerHTML=l.map(p=>`<div class="card"><div class="row" style="border:0;padding:0">${p.img?`<img class="ph" src="${p.img}">`:''}<div class="grow"><b>${esc(p.name)}</b><div><span class="tag">${esc(p.cat||'')}</span>${p.brand?`<span class="tag">${esc(p.brand)}</span>`:''}${p.size?`<span class="tag">Talla ${esc(p.size)}</span>`:''}${p.color?`<span class="tag">Color ${esc(p.color)}</span>`:''}</div><small>${money(p.price)} · Stock: ${p.stock}</small></div></div><div class="bc"><svg class="bc" data-c="${p.code}"></svg></div><div class="r2">${can('pos')?`<button onclick="addByCode('${p.code}');tab('f')">+ Carrito</button>`:''}${can('products')?`<button class="g" onclick="editP('${p.code}')">Editar</button><button class="d" onclick="delP('${p.code}')">Borrar</button>`:''}</div></div>`).join('')||'<p class="mu">Sin productos todavía.</p>';bcs(plist)}
+inStockCount.textContent=db.products.filter(p=>Number(p.stock)>0).length;outOfStockCount.textContent=db.products.filter(p=>Number(p.stock)<=0).length;
+plist.innerHTML=available.map(productCard).join('')||'<p class="mu">'+(f?'No hay productos disponibles que coincidan con la búsqueda.':'No hay productos en stock.')+'</p>';
+outOfStockList.innerHTML=outOfStock.map(productCard).join('')||'<p class="mu">'+(f?'No hay productos agotados que coincidan con la búsqueda.':'No hay productos agotados.')+'</p>';
+bcs(plist);bcs(outOfStockList)}
+function productCard(p){return`<div class="card"><div class="row" style="border:0;padding:0">${p.img?`<img class="ph" src="${p.img}">`:''}<div class="grow"><b>${esc(p.name)}</b><div><span class="tag">${esc(p.cat||'')}</span>${p.brand?`<span class="tag">${esc(p.brand)}</span>`:''}${p.size?`<span class="tag">Talla ${esc(p.size)}</span>`:''}${p.color?`<span class="tag">Color ${esc(p.color)}</span>`:''}</div><small>${money(p.price)} · Stock: ${p.stock}</small></div></div><div class="bc"><svg class="bc" data-c="${p.code}"></svg></div><div class="r2">${Number(p.stock)>0&&can('pos')?`<button onclick="addByCode('${p.code}');tab('f')">+ Carrito</button>`:''}${can('products')?`<button class="g" onclick="editP('${p.code}')">${Number(p.stock)>0?'Editar':'Reponer / editar'}</button><button class="d" onclick="delP('${p.code}')">Borrar</button>`:''}</div></div>`}
 let editImgData='';
 function editP(c){if(!can('products'))return toast('No tienes permiso para editar productos');const p=db.products.find(x=>x.code===c);if(!p)return;
 editImgData=p.img||'';

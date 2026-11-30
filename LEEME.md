@@ -101,3 +101,7 @@ de ventas.
 Desde **Productos > Imprimir etiquetas / Guardar PDF** puedes imprimir todas las
 etiquetas o elegir productos específicos y la cantidad por producto. La cantidad no
 puede superar las existencias actuales; la impresión y el PDF usan la misma selección.
+
+En **Productos**, el inventario está separado en **En stock** y **Agotados**. Puedes
+buscar productos en ambas listas y usar **Reponer / editar** para actualizar las
+existencias de un artículo agotado.
