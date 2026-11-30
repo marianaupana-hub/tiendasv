@@ -96,6 +96,15 @@ y deja como deuda únicamente la parte a crédito. Los métodos y sus importes a
 en tickets, facturas, WhatsApp, historial y reportes. Está disponible para toda cuenta
 con permiso de Punto de Venta, incluido el personal de Interfer.
 
+Finanzas calcula una retención del 1.5% solo sobre el importe pagado con tarjeta; no
+aumenta el total de la clienta. Muestra el neto esperado de esos pagos, el costo de
+los artículos vendidos y una ganancia bruta estimada después de la comisión. Al
+registrar productos o entradas de stock, se guarda el costo unitario disponible para
+estimar las compras. Las ventas y compras antiguas que no tengan un costo histórico
+se estiman con el costo actual del producto. Estas cifras no incluyen otros gastos.
+Los costos históricos y de compras se guardan en registros privados y no se comparten
+con las cuentas de Punto de Venta o Entradas de stock.
+
 En el carrito se puede aplicar un descuento por porcentaje o por monto en quetzales.
 El total, los pagos y el cambio se calculan sobre el precio rebajado; el descuento
 queda guardado y aparece en el historial, los tickets, las facturas, WhatsApp y el CSV
