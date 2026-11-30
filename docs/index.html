@@ -118,9 +118,10 @@ main{padding:14px}
 <small style="margin-top:8px">Cada combinación de nombre + talla + color tiene su propio código. Si ya existe, se suma la cantidad.</small>
 </div>
 <div class="r2" style="margin-bottom:8px"><input id="q" placeholder="Buscar por nombre o código" oninput="rP()" style="margin:0"><button style="flex:0 0 auto" onclick="openScan(c=>{q.value=c;rP()})">📷 Escanear</button></div>
+<div class="chips" id="stockFilters"></div>
 <button class="g" style="width:100%;margin-bottom:8px" onclick="printLabels()">🖨 Imprimir etiquetas / Guardar PDF</button>
-<h3>En stock <span class="tag" id="inStockCount">0</span></h3><div id="plist"></div>
-<h3>Agotados <span class="tag" id="outOfStockCount">0</span></h3><div id="outOfStockList"></div>
+<h3 id="inStockHeading">En stock <span class="tag" id="inStockCount">0</span></h3><div id="plist"></div>
+<h3 id="outOfStockHeading">Agotados <span class="tag" id="outOfStockCount">0</span></h3><div id="outOfStockList"></div>
 </section>
 
 <section id="s-f">
@@ -192,9 +193,14 @@ let p=db.products.find(x=>x.code===code);
 if(p){if(pimgData)p.img=pimgData;p.stock+=qty;if(!isNaN(price))p.price=price;if(!isNaN(cost))p.cost=cost;toast('Ya existía: se sumó al stock (mismo código)')}
 else{db.products.push({code,name,img:pimgData,cat:pc.value,brand:pb.value.trim(),size,color,price:isNaN(price)?0:price,cost:isNaN(cost)?0:cost,stock:qty});toast('Producto registrado')}
 save();[pn,pp,pco,pb,ps,pk].forEach(e=>e.value='');pq.value=1;pimgData='';ppv.style.display='none';rP()}
-function rP(){const f=norm(q.value),matches=db.products.filter(p=>!f||txt(p).includes(f)||p.code.includes(f)),available=matches.filter(p=>Number(p.stock)>0),outOfStock=matches.filter(p=>Number(p.stock)<=0);
+let inventoryFilter='all';
+function setInventoryFilter(filter){if(!['all','available','out'].includes(filter))return;inventoryFilter=filter;rP()}
+function rP(){const f=norm(q.value),matches=db.products.filter(p=>!f||txt(p).includes(f)||p.code.includes(f)),allAvailable=db.products.filter(p=>Number(p.stock)>0),allOutOfStock=db.products.filter(p=>Number(p.stock)<=0),available=inventoryFilter==='out'?[]:matches.filter(p=>Number(p.stock)>0),outOfStock=inventoryFilter==='available'?[]:matches.filter(p=>Number(p.stock)<=0);
 const form=$('s-p').querySelector('.card');form.style.display=can('products')?'':'none';
-inStockCount.textContent=db.products.filter(p=>Number(p.stock)>0).length;outOfStockCount.textContent=db.products.filter(p=>Number(p.stock)<=0).length;
+stockFilters.innerHTML=`<button class="chip ${inventoryFilter==='all'?'on':''}" onclick="setInventoryFilter('all')">Todos (${db.products.length})</button><button class="chip ${inventoryFilter==='available'?'on':''}" onclick="setInventoryFilter('available')">En stock (${allAvailable.length})</button><button class="chip ${inventoryFilter==='out'?'on':''}" onclick="setInventoryFilter('out')">Agotados (${allOutOfStock.length})</button>`;
+inStockHeading.style.display=inventoryFilter==='out'?'none':'';plist.style.display=inventoryFilter==='out'?'none':'';
+outOfStockHeading.style.display=inventoryFilter==='available'?'none':'';outOfStockList.style.display=inventoryFilter==='available'?'none':'';
+inStockCount.textContent=allAvailable.length;outOfStockCount.textContent=allOutOfStock.length;
 plist.innerHTML=available.map(productCard).join('')||'<p class="mu">'+(f?'No hay productos disponibles que coincidan con la búsqueda.':'No hay productos en stock.')+'</p>';
 outOfStockList.innerHTML=outOfStock.map(productCard).join('')||'<p class="mu">'+(f?'No hay productos agotados que coincidan con la búsqueda.':'No hay productos agotados.')+'</p>';
 bcs(plist);bcs(outOfStockList)}
