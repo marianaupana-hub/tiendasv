@@ -32,7 +32,9 @@ service cloud.firestore {
     }
 
     function isStaff() {
-      return isAdmin() && role() == 'staff';
+      return isAdmin() &&
+        role() == 'staff' &&
+        staffUid(request.auth.uid);
     }
 
     function canPos() {
@@ -114,14 +116,14 @@ service cloud.firestore {
 
     function staffUid(uid) {
       return uid in [
-        'xuVZvF01nxaRoeW6CNaGSJM0XOr2',
+        'nm8LAa8a0gWgBFLsL6lWlYsC3S93',
         'OoTb1PYzrreBF57Ci4ZvfoMhtCg2'
       ];
     }
 
     function staffEmail(uid) {
-      return uid == 'xuVZvF01nxaRoeW6CNaGSJM0XOr2'
-        ? 'qsucely786@gmail.com'
+      return uid == 'nm8LAa8a0gWgBFLsL6lWlYsC3S93'
+        ? 'interferusuario@gmail.com'
         : 'cuyaneimi@gmail.com';
     }
 

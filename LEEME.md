@@ -43,6 +43,9 @@ Al borrar una venta, el sistema devuelve sus unidades al inventario y, si el efe
 pertenece a la caja abierta, lo descuenta del saldo esperado. En Finanzas, solo la
 propietaria y Angie pueden borrar movimientos; los retiros y cobros de deuda de la
 caja abierta corrigen el saldo, y borrar un cobro de deuda restaura la deuda pendiente.
+Las cuentas de personal autorizadas son Interfer (`interferusuario@gmail.com`) y
+Cuyaneimi (`cuyaneimi@gmail.com`); ambas comienzan con acceso a Punto de Venta y
+pedidos. Qsucely ya no está autorizada.
 
 Los permisos de Productos y Reportes incluyen acceso a los costos de compra; Finanzas
 incluye datos de ventas y caja; Dashboard muestra resumen de ventas y caja; Clientes
